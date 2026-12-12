@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Subway Runner 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container"></div>
+
+    <!-- Yuqori panel (HUD) -->
+    <div id="hud" class="hidden">
+        <div class="hud-top">
+            <div class="stat-box score-box">
+                <span class="label">BALL</span>
+                <span id="score-val">0</span>
+            </div>
+            <div class="stat-box coin-box">
+                <span class="coin-icon">●</span>
+                <span id="coin-val">0</span>
+            </div>
+        </div>
+        <div id="powerups-bar">
+            <div id="pu-magnet" class="pu-badge hidden">
+                <span class="pu-icon">🧲</span>
+                <div class="pu-bar"><div id="pu-magnet-fill" class="pu-fill"></div></div>
+            </div>
+            <div id="pu-jetpack" class="pu-badge hidden">
+                <span class="pu-icon">🚀</span>
+                <div class="pu-bar"><div id="pu-jetpack-fill" class="pu-fill"></div></div>
+            </div>
+            <div id="pu-multiplier" class="pu-badge hidden">
+                <span class="pu-icon">2X</span>
+                <div class="pu-bar"><div id="pu-multiplier-fill" class="pu-fill"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bosh menyu -->
+    <div id="start-screen" class="overlay">
+        <div class="panel">
+            <h1 class="game-title">SUBWAY <span>RUNNER 3D</span></h1>
+            <p class="high-score-text">Eng yuqori natija: <strong id="best-score-start">0</strong></p>
+            <div class="controls-guide">
+                <div class="ctrl-item"><span>⬅️ ➡️ / A D</span> Yo'lakni almashtirish</div>
+                <div class="ctrl-item"><span>⬆️ / W / Space</span> Sakrash</div>
+                <div class="ctrl-item"><span>⬇️ / S</span> Sirpanish (pastdan o'tish)</div>
+                <div class="ctrl-item"><span>📱 Sensor</span> Ekranni kerakli tomonga suring</div>
+            </div>
+            <button id="start-btn" class="btn-primary">O'yinni boshlash</button>
+        </div>
+    </div>
+
+    <!-- O'yin tugash oynasi -->
+    <div id="gameover-screen" class="overlay hidden">
+        <div class="panel">
+            <h2 class="gameover-title">O'YIN TUGADI!</h2>
+            <div class="final-stats">
+                <div class="f-row"><span>To'plangan ball:</span> <strong id="final-score">0</strong></div>
+                <div class="f-row"><span>Tangalar:</span> <strong id="final-coins" class="gold">0</strong></div>
+                <div class="f-row"><span>Rekord:</span> <strong id="best-score-end">0</strong></div>
+            </div>
+            <button id="restart-btn" class="btn-primary">Qayta o'ynash</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
